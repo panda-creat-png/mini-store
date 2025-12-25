@@ -1,0 +1,228 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* NAVBAR */
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background-color: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* LOGO */
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #000;
+}
+
+/* NAV LINKS (DESKTOP) */
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  background-color: #f0f0f0;
+  color: #000;
+}
+
+/* MENUBAR دائما على اليسار */
+/* MENUBAR دائما على اليمين */
+.menubar {
+  display: block;
+  position: fixed;
+  top: 20px;
+  right: 20px; /* بدل left → right */
+  z-index: 1100;
+  cursor: pointer;
+}
+
+.menubar img {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s;
+}
+
+.menubar img:hover {
+  transform: rotate(90deg);
+}
+
+/* MENUS (Sidebar) على اليمين */
+/* MENUS (Sidebar) على اليمين */
+.menus {
+  position: fixed;
+  top: 0;
+  right: -280px; /* مخفي افتراضياً */
+  width: 260px;
+  height: 100vh;
+  background-color: #fff;
+  border-left: 1px solid #eee; 
+  box-shadow: -2px 0 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 70px 15px 20px 15px;
+  transition: right 0.3s ease;
+  z-index: 999;
+}
+
+/* التعامل مع react-router-dom Link */
+.menus a, .menus a > img, .menus a > p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-decoration: none;
+  color: #333;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.menus a img {
+  width: 24px;
+  height: 24px;
+}
+
+.menus a p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.menus a:hover {
+  background-color: #f9f9f9;
+}
+
+
+/* CART */
+.cart {
+  font-size: 22px;
+  cursor: pointer;
+  color: #333;
+  transition: 0.3s;
+}
+
+.cart:hover {
+  color: #ff3b3b;
+  transform: scale(1.1);
+}
+
+
+
+/* MENUS (SIDEBAR / MOBILE) */
+/* .menus {
+  position: fixed;
+  top: 70px;
+  left: -280px;
+  width: 260px;
+  height: calc(100vh - 70px);
+  background-color: #fff;
+  border-right: 1px solid #eee;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px 10px;
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+
+.menus.true {
+  left: -280px;
+}
+
+.menus.false {
+  left: 0;
+}
+
+.menus a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #333;
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.menus a:hover {
+  background-color: #f9f9f9;
+} */
+
+/* CART ICON */
+/* .cart {
+  font-size: 22px;
+  cursor: pointer;
+  color: #333;
+  transition: 0.3s;
+}
+
+.cart:hover {
+  color: #ff3b3b;
+  transform: scale(1.1);
+} */
+
+/* DROPDOWN (for future categories) */
+.categories {
+  position: relative;
+}
+
+.categories .dropdown {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  z-index: 100;
+}
+
+.categories .dropdown a {
+  padding: 8px 12px;
+  color: #333;
+  text-decoration: none;
+}
+
+.categories .dropdown a:hover {
+  background-color: #f0f0f0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menubar {
+    display: block;
+  }
+}
